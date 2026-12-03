@@ -10,7 +10,7 @@ public class Report {
     private String type;
     private String area;
     private String description;
-    private String status;
+    private ReportSatus status;
     private LocalDateTime reportedAt;
     private LocalDateTime fixedAt;
     
@@ -49,13 +49,14 @@ public class Report {
         this.description = description;
     }
 
-    public String getStatus() {
+    public ReportSatus getStatus() {
         return status;
     }
 
-    public void setStatus(String status) {
+    public void setStatus(ReportSatus status) {
         this.status = status;
     }
+
 
     public LocalDateTime getReportedAt() {
         return reportedAt;

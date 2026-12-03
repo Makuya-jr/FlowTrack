@@ -18,7 +18,7 @@ public class ReportController {
     @PostMapping
     public Report createReport(@RequestBody Report report) {
         report.setId(nextId.getAndIncrement());
-        report.setStatus("REPORTED");
+        report.setStatus(ReportSatus.REPORTED);
         report.setReportedAt(LocalDateTime.now());
         reports.add(report);
         return report;
@@ -29,14 +29,14 @@ public class ReportController {
         return reports;
     }
     @PatchMapping("/{id}/status")
-public Report updateStatus(@PathVariable Long id, @RequestParam String status) {
+public Report updateStatus(@PathVariable Long id, @RequestParam ReportSatus status) {
     Report report = reports.stream()
             .filter(r -> r.getId().equals(id))
             .findFirst()
             .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Report not found"));
 
     report.setStatus(status);
-    if (status.equals("FIXED")) {
+    if (status == ReportSatus.FIXED) {
         report.setFixedAt(LocalDateTime.now());
     }
     return report;
